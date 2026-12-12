@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "1.15-SNAPSHOT"
+    id 'net.fabricmc.fabric-loom' version "1.19-SNAPSHOT"
     id 'maven-publish'
 }
 
@@ -21,8 +21,8 @@ sourceSets {
 repositories {
     //yacl
     maven {
-        name 'Xander Maven'
-        url 'https://maven.isxander.dev/releases'
+        name = 'Xander Maven'
+        url = 'https://maven.isxander.dev/releases'
     }
     //modmenu
     maven {
@@ -49,7 +49,7 @@ processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
-    filteringCharset "UTF-8"
+    filteringCharset = "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,

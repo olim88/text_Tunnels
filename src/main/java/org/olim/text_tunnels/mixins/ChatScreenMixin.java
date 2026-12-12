@@ -5,7 +5,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.olim.text_tunnels.ButtonsHandler;
-import org.olim.text_tunnels.MessageSendHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
@@ -28,13 +27,13 @@ public class ChatScreenMixin {
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void textTunnels$afterRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        ButtonsHandler.render(context, mouseX, mouseY, delta);
+    private void textTunnels$afterRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        ButtonsHandler.render(graphics);
     }
 
     @Inject(method = "mouseClicked", at= @At("RETURN"))
-    private void textTunnels$mouseClicked(MouseButtonEvent click, boolean doubled, CallbackInfoReturnable<Boolean> cir) {
-        ButtonsHandler.mouseClicked(click, doubled);
+    private void textTunnels$mouseClicked(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        ButtonsHandler.mouseClicked(event, doubleClick);
     }
 
 

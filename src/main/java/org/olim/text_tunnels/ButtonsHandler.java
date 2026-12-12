@@ -1,18 +1,18 @@
 package org.olim.text_tunnels;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import org.olim.text_tunnels.config.ConfigManager;
 import org.olim.text_tunnels.config.configs.MainConfig;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class ButtonsHandler {
     private static final Minecraft CLIENT = Minecraft.getInstance();
@@ -25,12 +25,12 @@ public class ButtonsHandler {
         positionsSet = false;
         activeButtons.clear();
         //add all button
-        activeButtons.add(new Button.Builder(Component.nullToEmpty("All"), button -> channelUpdate(button, -1)).build());
+        activeButtons.add(Button.builder(Component.nullToEmpty("All"), button -> channelUpdate(button, -1)).build());
 
         //generate new button names and offset them
         for (int i = 0; i < buttonNames.size(); i++) {
             int finalI = i;
-            activeButtons.add(new Button.Builder(Component.nullToEmpty(buttonNames.get(i)), button -> channelUpdate(button, finalI)).build());
+            activeButtons.add(Button.builder(Component.nullToEmpty(buttonNames.get(i)), button -> channelUpdate(button, finalI)).build());
         }
 
         //reset notification indicators
@@ -50,7 +50,7 @@ public class ButtonsHandler {
         updateFocus(pressedButton);
     }
 
-    public static void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public static void render(GuiGraphicsExtractor context) {
         //make sure the mod is enabled
         if (!ConfigManager.get().mainConfig.enabled) return;
         //render all the buttons
@@ -59,7 +59,7 @@ public class ButtonsHandler {
             if (ConfigManager.get().mainConfig.buttonStyle.fancyStyle) {
                 customButtonRender(context, button, index);
             } else {
-                button.extractRenderState(context, mouseX, mouseY, delta);
+                button.extractRenderState(context);
                 //draw gray outline for peaking
                 if (MessageReceiveHandler.isPeaking(index)) {
                     drawBorder(context, button.getX(), button.getY(), button.getWidth(), button.getHeight(), 0xb0ffffff);
@@ -80,7 +80,7 @@ public class ButtonsHandler {
                     continue;
                 }
                 MainConfig.IndicatorStyle style = ConfigManager.get().mainConfig.unreadIndicators.style;
-                context.blit(RenderPipelines.GUI_TEXTURED, style.getIdentifier(), button.getX() + button.getWidth() - (style.size / 2) * scale, button.getY() - (4 * scale), 1f, 1f, style.size * scale, style.size * scale, style.size * scale, style.size * scale);
+                context.blit(GuiPipeline.TEXTURED, style.getIdentifier(), button.getX() + button.getWidth() - (style.size / 2) * scale, button.getY() - (4 * scale), 1f, 1f, style.size * scale, style.size * scale, style.size * scale, style.size * scale);
             }
             index++;
         }
@@ -126,7 +126,7 @@ public class ButtonsHandler {
             //check for normal click
             button.mouseClicked(click, doubled);
             //check for right click
-            if (click.button() == 1) {
+            if (click.button() == 3) {
                 if (button.isMouseOver(click.x(), click.y())) {
                     MessageReceiveHandler.updatePeaking(index);
                 }
@@ -147,7 +147,7 @@ public class ButtonsHandler {
             button.setY(button.getY() - 2);
         }
 
-        context.fill(RenderPipelines.GUI, button.getX(), button.getY(), button.getX() + button.getWidth(), button.getY() + button.getHeight(), CLIENT.options.getBackgroundColor(Integer.MIN_VALUE));
+        context.fill(GuiPipeline.DEFAULT, button.getX(), button.getY(), button.getX() + button.getWidth(), button.getY() + button.getHeight(), CLIENT.options.getBackgroundColor(Integer.MIN_VALUE));
 
         int i = button.active ? 16777215 : 10526880;
         context.text(CLIENT.font, button.getMessage(), button.getX() + 2, button.getY() + 2, i | Mth.ceil(255.0F) << 24, true);

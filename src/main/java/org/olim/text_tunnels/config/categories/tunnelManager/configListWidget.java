@@ -1,11 +1,12 @@
 package org.olim.text_tunnels.config.categories.tunnelManager;
 
+import org.jspecify.annotations.NonNull;
 import org.olim.text_tunnels.config.ConfigManager;
 import org.olim.text_tunnels.config.configs.TunnelConfig;
 
 import java.awt.*;
 import java.util.List;
-import java.util.logging.Logger;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -91,7 +92,7 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean b) {
             context.centeredText(minecraft.font, Component.translatable("text_tunnels.config.tunnelConfig.configList.newTunnel"), width / 2 - 125, this.getY() + 5, 0xFFFFFFFF);
             context.centeredText(minecraft.font, Component.translatable("text_tunnels.config.tunnelConfig.configList.tunnelEnabled"), width / 2, this.getY() + 5, 0xFFFFFFFF);
             context.centeredText(minecraft.font, Component.translatable("text_tunnels.config.tunnelConfig.configList.modify"), width / 2 + 100, this.getY() + 5, 0xFFFFFFFF);
@@ -187,38 +188,30 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
         }
 
         @Override
-        public List<? extends NarratableEntry> narratables() {
-            return List.of(new NarratableEntry() {
-                @Override
-                public NarrationPriority narrationPriority() {
-                    return NarrationPriority.HOVERED;
-                }
+        public @NonNull List<? extends NarratableEntry> narratables() {
+            return List.of(); // todo re@Override   builder.add(NarratedElementType.TITLE, tunnel.name);
 
-                @Override
-                public void updateNarration(NarrationElementOutput builder) {
-                    builder.add(NarratedElementType.TITLE, tunnel.name);
-                }
-            });
+
         }
 
         @Override
-        public List<? extends GuiEventListener> children() {
+        public @NonNull List<? extends GuiEventListener> children() {
             return children;
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(@NonNull GuiGraphicsExtractor context, boolean hovered) {
             //widgets
             enabledButton.setY(this.getY());
-            enabledButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            enabledButton.extractRenderState(context);
             openConfigButton.setY(this.getY());
-            openConfigButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            openConfigButton.extractRenderState(context);
             deleteButton.setY(this.getY());
-            deleteButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            deleteButton.extractRenderState(context);
             moveUpButton.setY(this.getY());
-            moveUpButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            moveUpButton.extractRenderState(context);
             moveDownButton.setY(this.getY());
-            moveDownButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            moveDownButton.extractRenderState(context);
             //text
             context.centeredText(minecraft.font, tunnel.name, nameX, this.getY() + 5, 0xFFFFFFFF);
         }
