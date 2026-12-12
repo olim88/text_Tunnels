@@ -1,11 +1,5 @@
 package org.olim.text_tunnels.config.categories.tunnelManager;
 
-import net.minecraft.client.gui.Font;
-import org.olim.text_tunnels.config.ConfigManager;
-import org.olim.text_tunnels.config.configs.TunnelConfig;
-
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -13,6 +7,11 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import org.olim.text_tunnels.config.ConfigManager;
+import org.olim.text_tunnels.config.configs.TunnelConfig;
+
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 public class TunnelConfigScreen extends Screen {
     private static final int PADDING = 30;
@@ -42,7 +41,6 @@ public class TunnelConfigScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        if (minecraft == null) return;
         int usableWidth = this.width - PADDING * 2;
         int heightOffset = PADDING;
 
@@ -98,10 +96,8 @@ public class TunnelConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        if (minecraft != null) {
-            save();
-            minecraft.setScreenAndShow(parent);
-        }
+        save();
+        minecraft.setScreenAndShow(parent);
     }
 
     private void save() {

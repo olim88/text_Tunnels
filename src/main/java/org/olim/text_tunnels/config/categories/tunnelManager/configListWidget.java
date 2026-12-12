@@ -1,23 +1,20 @@
 package org.olim.text_tunnels.config.categories.tunnelManager;
 
-import org.jspecify.annotations.NonNull;
-import org.olim.text_tunnels.config.ConfigManager;
-import org.olim.text_tunnels.config.configs.TunnelConfig;
-
-import java.awt.*;
-import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.gui.narration.NarratedElementType;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
+import org.olim.text_tunnels.config.ConfigManager;
+import org.olim.text_tunnels.config.configs.TunnelConfig;
+
+import java.awt.*;
+import java.util.List;
 
 public class configListWidget extends ContainerObjectSelectionList<configListWidget.AbstractEntry> {
     private final ConfigScreen screen;
@@ -34,7 +31,7 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
     /**
      * Fills out the list with the header and then all current tunnels
      */
-    private void fillOutList(){
+    private void fillOutList() {
         //add labels
         addEntry(new LabelsEntry());
         //add tunnels
@@ -50,6 +47,7 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
 
     /**
      * Swaps the order of 2 given indexes. They must be both within r
+     *
      * @param oldIndex first index
      * @param newIndex second index
      */
@@ -82,12 +80,12 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
 
     private class LabelsEntry extends AbstractEntry {
         @Override
-        public List<? extends NarratableEntry> narratables() {
+        public @NonNull List<? extends NarratableEntry> narratables() {
             return List.of();
         }
 
         @Override
-        public List<? extends GuiEventListener> children() {
+        public @NonNull List<? extends GuiEventListener> children() {
             return List.of();
         }
 
@@ -119,29 +117,29 @@ public class configListWidget extends ContainerObjectSelectionList<configListWid
         public TunnelEntry(TunnelConfig tunnel) {
             this.tunnel = tunnel;
 
-            enabledButton = Button.builder(enabledButtonText(), a -> toggleEnabled())
+            enabledButton = Button.builder(enabledButtonText(), _ -> toggleEnabled())
                     .size(50, 20)
                     .pos(width / 2 - 25, 5)
                     .build();
 
-            openConfigButton = Button.builder(Component.translatable("text_tunnels.config.tunnelConfig.configList.edit"), a -> {
+            openConfigButton = Button.builder(Component.translatable("text_tunnels.config.tunnelConfig.configList.edit"), _ -> {
                         minecraft.setScreenAndShow(new TunnelConfigScreen(screen, tunnel));
                     })
                     .size(50, 20)
                     .pos(width / 2 + 45, 5)
                     .build();
 
-            deleteButton = Button.builder(Component.translatable("selectServer.delete"), a -> {
+            deleteButton = Button.builder(Component.translatable("selectServer.delete"), _ -> {
                         minecraft.setScreenAndShow(new ConfirmScreen(this::deleteEntry, Component.translatable("text_tunnels.config.tunnelConfig.configList.deleteQuestion"), Component.translatable("text_tunnels.config.tunnelConfig.configList.lost", tunnel.name), Component.translatable("selectServer.deleteButton"), CommonComponents.GUI_CANCEL));
                     })
                     .size(50, 20)
                     .pos(width / 2 + 105, 5)
                     .build();
-            moveUpButton = Button.builder(Component.literal("↑"), a -> moveUp())
+            moveUpButton = Button.builder(Component.literal("↑"), _ -> moveUp())
                     .size(20, 20)
                     .pos(width / 2 + 165, 5)
                     .build();
-            moveDownButton = Button.builder(Component.literal("↓"), a -> moveDown())
+            moveDownButton = Button.builder(Component.literal("↓"), _ -> moveDown())
                     .size(20, 20)
                     .pos(width / 2 + 190, 5)
                     .build();

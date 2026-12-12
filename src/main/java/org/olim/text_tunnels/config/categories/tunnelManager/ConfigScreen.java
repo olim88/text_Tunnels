@@ -7,6 +7,7 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 import org.olim.text_tunnels.config.ConfigManager;
 import org.olim.text_tunnels.config.configs.ServersConfig;
 
@@ -36,9 +37,7 @@ public class ConfigScreen extends Screen {
         adder.addChild(buttonNew);
         Button buttonDone = Button.builder(CommonComponents.GUI_DONE, button -> {
             TunnelsListWidget.saveRules();
-            if (minecraft != null) {
-                onClose();
-            }
+            onClose();
         }).build();
         adder.addChild(buttonDone);
         gridWidget.arrangeElements();
@@ -47,7 +46,7 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
         super.extractRenderState(context);
         context.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
     }
@@ -55,9 +54,7 @@ public class ConfigScreen extends Screen {
     @Override
     public void onClose() {
         ConfigManager.save();
-        if (minecraft != null) {
-            this.minecraft.setScreenAndShow(parent);
-        }
+        this.minecraft.setScreenAndShow(parent);
 
     }
 }
